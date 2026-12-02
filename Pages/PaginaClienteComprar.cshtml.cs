@@ -50,7 +50,7 @@ public class PaginaClienteComprar : PageModel
         }
 
         var cliente = resultadoServicoCliente.Dados;
-        var enderecoSelecionado = cliente.Enderecos.FirstOrDefault(end => end.Id == EnderecoId);
+        var enderecoSelecionado = cliente?.Enderecos.FirstOrDefault(end => end.Id == EnderecoId);
 
         if (enderecoSelecionado == null)
         {
