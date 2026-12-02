@@ -2,7 +2,7 @@ namespace UnstoreProjectADS.Pages.Pedidos.Registrar;
 
 public abstract class PedidoRegistro
 {
-    public string? Nome { get; set; }
-    public string? Email { get; set; }
-    public string? Senha { get; set; }
+    public virtual string Nome { get; set; }
+    public virtual string Email { get; set; }
+    public virtual string Senha { get; set; }
 }
