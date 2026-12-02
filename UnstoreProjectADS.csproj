@@ -30,6 +30,7 @@
   <ItemGroup>
     <Folder Include="Core\Contratos\" />
     <Folder Include="Views\" />
+    <Folder Include="wwwroot\imagens\produtos\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -10,7 +10,7 @@ using UnstoreProjectADS.Pages.Pedidos.Registrar;
 
 namespace UnstoreProjectADS.Pages;
 
-public class PaginaRegistrarUsuario : PageModel
+public class PaginaRegistrarUsuario(ServicoConta servicoConta) : PageModel
 {
     [BindProperty] public bool IsInvalid { get; set; } = false;
     [BindProperty] public PedidoDeRegistroCliente Form { get; set; } = new();
@@ -20,17 +20,17 @@ public class PaginaRegistrarUsuario : PageModel
         
     }
 
-    public async Task<IActionResult> OnPostAsync([FromServices] ServicoConta servicoConta)
+    public async Task<IActionResult> OnPostAsync(PedidoDeRegistroCliente form)
     {
         if (!ModelState.IsValid)
             return Page();
         
-        RespostaValidacao = await servicoConta.RegistrarClienteAsync(Form);
+        RespostaValidacao = await servicoConta.RegistrarClienteAsync(form);
 
         if (!RespostaValidacao.Ok)
             return Page();
 
-        var identidadeUsuario = await servicoConta.IniciarSessao(Form.Email, Form.Senha);
+        var identidadeUsuario = await servicoConta.IniciarSessao(form.Email, form.Senha);
 
         if (!identidadeUsuario.Ok)
         {

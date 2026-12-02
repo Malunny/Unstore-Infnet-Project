@@ -8,6 +8,8 @@ public class Compra
     public int ClienteId { get; set; }
     public Cliente Cliente { get; set; } = null!;
 
+    public string FormaDePagamento { get; set; }
+
     public Encomenda? Encomenda { get; set; }
     
     public ICollection<ProdutoCompra> ProdutosCompra { get; set; } = new List<ProdutoCompra>();

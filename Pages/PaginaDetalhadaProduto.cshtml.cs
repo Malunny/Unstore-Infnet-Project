@@ -11,7 +11,7 @@ namespace UnstoreProjectADS.Pages;
 public class PaginaDetalhadaProduto : PageModel
 {
     public Produto? Produto { get; set; }
-    public int QuantidadeSelecionada { get; set; } = 1;
+    [BindProperty] public int QuantidadeSelecionada { get; set; } = 1;
     public async Task OnGetAsync([FromRoute] int produtoId,
         [FromServices] ServicoProduto servicoProduto)
     {
@@ -63,7 +63,7 @@ public class PaginaDetalhadaProduto : PageModel
 
         TempData["StatusCarrinho"] = "Adicionado ao carrinho!";
         
-        return Page();
+        return RedirectToPage(nameof(PaginaDetalhadaProduto));
     }
 
     public async Task<IActionResult> OnPostAdicionarEComprarAsync([FromRoute] int produtoId,

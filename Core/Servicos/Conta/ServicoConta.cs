@@ -149,10 +149,12 @@ public class ServicoConta
     {
         RespostaServico respostaServico = new();
 
-        bool nomeVazio = string.IsNullOrEmpty(pedidoRegistro?.Nome);
-        bool emailVazio = string.IsNullOrEmpty(pedidoRegistro?.Email);
-        bool senhaVazia = string.IsNullOrEmpty(pedidoRegistro?.Senha);
-        bool senhaMenorQueIdeal = pedidoRegistro?.Senha?.Length < 8;
+        bool nomeVazio = string.IsNullOrEmpty(pedidoRegistro.Nome);
+        bool emailVazio = string.IsNullOrEmpty(pedidoRegistro.Email);
+        bool senhaVazia = string.IsNullOrEmpty(pedidoRegistro.Senha);
+        bool senhaMenorQueIdeal = false;
+        if (senhaVazia)
+            senhaMenorQueIdeal = pedidoRegistro.Senha.Length < 8;
         
         if (nomeVazio)
             respostaServico.AdicionarErro("Nome não pode ser vazio.");

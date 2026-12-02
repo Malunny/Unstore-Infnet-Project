@@ -44,6 +44,10 @@ public class ContextoDados : DbContext
         modelBuilder.Entity<Conversa>().Property(c => c.Id).UseAutoincrement();
         modelBuilder.Entity<Mensagem>().Property(m => m.Id).UseAutoincrement();
         modelBuilder.Entity<Imagem>().Property(i => i.Id).UseAutoincrement();
+
+        modelBuilder.Entity<Produto>()
+            .HasOne(p => p.Imagem)
+            .WithOne();
         
         modelBuilder.Entity<Funcionario>()
             .HasOne(f => f.Cargo)

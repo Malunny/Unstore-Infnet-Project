@@ -78,7 +78,8 @@ public class ServicoCompra(ContextoDados contexto)
         var compra = new Entidades.Compra
         {
             ClienteId = pedidoDeCompra.Cliente.Id,
-            RealizadaEm = DateTime.Now
+            RealizadaEm = DateTime.Now,
+            FormaDePagamento = pedidoDeCompra.FormaPagamento
         };
 
         foreach (var produtoCarrinho in pedidoDeCompra.Cliente.Carrinho.ProdutosCarrinho)

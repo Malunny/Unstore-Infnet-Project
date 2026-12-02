@@ -39,8 +39,8 @@ public class ServicoProduto
         if (!respostaImagem.Ok)
             return false;
         
-        produto.Imagem = respostaImagem.Dados;
-        produto.ImagemId = respostaImagem.Dados?.Id;
+        produto.Imagem = respostaImagem.Dados!;
+        produto.ImagemId = respostaImagem.Dados!.Id;
         
         if (produto.Id < 1)
         {
