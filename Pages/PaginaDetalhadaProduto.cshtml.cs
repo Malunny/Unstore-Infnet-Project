@@ -11,6 +11,7 @@ namespace UnstoreProjectADS.Pages;
 public class PaginaDetalhadaProduto : PageModel
 {
     public Produto? Produto { get; set; }
+    public int QuantidadeSelecionada { get; set; } = 1;
     public async Task OnGetAsync([FromRoute] int produtoId,
         [FromServices] ServicoProduto servicoProduto)
     {
@@ -56,7 +57,7 @@ public class PaginaDetalhadaProduto : PageModel
         if (produto != null)
             return Page();
 
-        cliente.Carrinho.ProdutosCarrinho.Add(new ProdutoCarrinho { ProdutoId = Produto.Id, CarrinhoId = cliente.Carrinho.Id, Quantidade = 1 });
+        cliente.Carrinho.ProdutosCarrinho.Add(new ProdutoCarrinho { ProdutoId = Produto.Id, CarrinhoId = cliente.Carrinho.Id, Quantidade = QuantidadeSelecionada });
         
         await contextoDados.SaveChangesAsync();
 
@@ -92,9 +93,9 @@ public class PaginaDetalhadaProduto : PageModel
         var produto = cliente.Carrinho.ProdutosCarrinho.FirstOrDefault(pc => pc.ProdutoId == Produto.Id);
 
         if (produto != null)
-            produto.Quantidade++;
+            produto.Quantidade += QuantidadeSelecionada;
         else
-            return Page();
+            cliente.Carrinho.ProdutosCarrinho.Add(new ProdutoCarrinho { ProdutoId = produtoId, Quantidade = QuantidadeSelecionada });
                 
         await contextoDados.SaveChangesAsync();
 
