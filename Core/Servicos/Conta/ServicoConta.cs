@@ -69,7 +69,7 @@ public class ServicoConta
         var validacaoPedidoRegistro = await ValidarPedidoDeRegistro(pedidoRegistro);
         var validacaoEndereco = ValidarEnderecosDePedidoDeRegistro(pedidoRegistro);
 
-        if (!validacaoEndereco.Ok || !validacaoEndereco.Ok)
+        if (!validacaoEndereco.Ok || !validacaoPedidoRegistro.Ok)
         {
             respostaServico.AdicionarVariosErros(validacaoEndereco.MensagensErro);
             respostaServico.AdicionarVariosErros(validacaoPedidoRegistro.MensagensErro);
