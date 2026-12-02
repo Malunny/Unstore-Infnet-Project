@@ -4,12 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using UnstoreProjectADS.Core.Entidades;
 using UnstoreProjectADS.Core.Enums;
 using UnstoreProjectADS.Core.Extensoes;
-using UnstoreProjectADS.Core.Services.Compartilhado;
+using UnstoreProjectADS.Core.Servicos.Compartilhado.Respostas;
 using UnstoreProjectADS.Dados;
-using UnstoreProjectADS.Pages.Pedidos;
 using UnstoreProjectADS.Pages.Pedidos.Registrar;
 
-namespace UnstoreProjectADS.Core.Services;
+namespace UnstoreProjectADS.Core.Servicos.Conta;
 
 public class ServicoConta
 {

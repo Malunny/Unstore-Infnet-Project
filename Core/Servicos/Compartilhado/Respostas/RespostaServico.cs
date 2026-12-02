@@ -1,10 +1,15 @@
-namespace UnstoreProjectADS.Core.Services.Compartilhado;
+namespace UnstoreProjectADS.Core.Servicos.Compartilhado.Respostas;
 
 public class RespostaServico
 {
     public List<string> MensagensErro { get; set; } = new();
     public List<string> Mensagens { get; set; } = new();
     public bool Ok { get; set; } = true;
+
+    public string PegarErrosListados()
+    {
+        return string.Join(", ", MensagensErro);
+    }
 
     public void AdicionarErro(string mensagem)
     {

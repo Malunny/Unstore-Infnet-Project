@@ -1,10 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using UnstoreProjectADS.Core.Entidades;
-using UnstoreProjectADS.Core.Services.Imagem;
+using UnstoreProjectADS.Core.Servicos.Imagem;
 using UnstoreProjectADS.Dados;
 using UnstoreProjectADS.Dados.Repositorios.Produtos;
 
-namespace UnstoreProjectADS.Core.Services;
+namespace UnstoreProjectADS.Core.Servicos;
 
 public class ServicoProduto
 {

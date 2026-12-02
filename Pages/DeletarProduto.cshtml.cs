@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using UnstoreProjectADS.Core.Services;
+using UnstoreProjectADS.Core.Servicos;
 using UnstoreProjectADS.Dados.Repositorios.Produtos;
 
 namespace UnstoreProjectADS.Pages;

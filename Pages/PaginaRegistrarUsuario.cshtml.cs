@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using UnstoreProjectADS.Core.Services;
-using UnstoreProjectADS.Core.Services.Compartilhado;
+using UnstoreProjectADS.Core.Servicos.Compartilhado.Respostas;
+using UnstoreProjectADS.Core.Servicos.Conta;
 using UnstoreProjectADS.Pages.Pedidos;
 using UnstoreProjectADS.Pages.Pedidos.Registrar;
 

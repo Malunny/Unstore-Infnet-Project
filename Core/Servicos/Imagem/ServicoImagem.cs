@@ -1,9 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using UnstoreProjectADS.Core.Entidades;
-using UnstoreProjectADS.Core.Services.Compartilhado;
+using UnstoreProjectADS.Core.Servicos.Compartilhado.Respostas;
 using UnstoreProjectADS.Dados;
 
-namespace UnstoreProjectADS.Core.Services.Imagem;
+namespace UnstoreProjectADS.Core.Servicos.Imagem;
 
 public class ServicoImagem
 {

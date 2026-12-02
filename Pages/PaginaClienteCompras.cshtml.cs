@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using UnstoreProjectADS.Core.Entidades;
-using UnstoreProjectADS.Core.Services.Compra;
-using UnstoreProjectADS.Core.Services.Compra.Respostas;
+using UnstoreProjectADS.Core.Servicos.Compra;
+using UnstoreProjectADS.Core.Servicos.Compra.Respostas;
 using UnstoreProjectADS.Dados.Repositorios.Compras;
 using UnstoreProjectADS.Dados.Repositorios.Usuarios;
 

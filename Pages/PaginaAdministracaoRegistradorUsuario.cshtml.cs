@@ -2,8 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using UnstoreProjectADS.Core.Entidades;
-using UnstoreProjectADS.Core.Services;
-using UnstoreProjectADS.Core.Services.Compartilhado;
+using UnstoreProjectADS.Core.Servicos.Compartilhado.Respostas;
+using UnstoreProjectADS.Core.Servicos.Conta;
 using UnstoreProjectADS.Dados.Repositorios.Usuarios.Funcionarios.Cargos;
 using UnstoreProjectADS.Pages.Pedidos.Registrar;
 

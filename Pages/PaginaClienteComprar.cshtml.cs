@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using UnstoreProjectADS.Core.Entidades;
+using UnstoreProjectADS.Core.Servicos.Compra;
+using UnstoreProjectADS.Core.Servicos.Compra.Pedidos;
+using UnstoreProjectADS.Core.Servicos.Conta;
 using UnstoreProjectADS.Dados;
 
 namespace UnstoreProjectADS.Pages;
@@ -15,97 +18,59 @@ public class PaginaClienteComprar : PageModel
     public decimal Frete { get; } = 20m;
     public decimal TotalProdutos => Cliente?.Carrinho.PegarProdutos()
         .Sum(produto => produto.Valor) ?? 0;
-    public List<string> FormasPagamento { get; } = 
-        new() { "Pix", "Cartão de crédito", "Boleto" };
+    public string[] FormasPagamento { get; set; }
 
     [BindProperty] public int EnderecoId { get; set; }
     [BindProperty] public string FormaPagamento { get; set; } = string.Empty;
+
+    private readonly ServicoCompra _servicoCompra;
+    private readonly ServicoDadosDaConta _servicoDadosDaConta;
+
+    public PaginaClienteComprar(ServicoCompra servicoCompra, ServicoDadosDaConta servicoDadosDaConta)
+    {
+        _servicoCompra = servicoCompra;
+        _servicoDadosDaConta = servicoDadosDaConta;
+        
+        FormasPagamento = servicoCompra.FormasDePagamentoValidas;
+    }
 
     public async Task OnGetAsync([FromServices] ContextoDados contextoDados)
     {
         Cliente = await ObterCliente(contextoDados);
     }
 
-    public async Task<IActionResult> OnPostAsync([FromServices] ContextoDados contextoDados)
+    public async Task<IActionResult> OnPostAsync()
     {
-        Cliente = await ObterCliente(contextoDados);
+        var resultadoServicoCliente = await _servicoDadosDaConta.ColetarDadosDeCliente(User);
 
-        if (Cliente == null)
-            return Page();
-
-        var produtos = Cliente.Carrinho.PegarProdutos();
-
-        if (!produtos.Any())
+        if (!resultadoServicoCliente.Ok)
         {
-            TempData["ProblemaCompra"] = "Seu carrinho está vazio.";
+            ViewData["Erros"] = resultadoServicoCliente.PegarErrosListados();
             return Page();
         }
 
-        var endereco = Cliente.Enderecos.FirstOrDefault(e => e.Id == EnderecoId);
+        var cliente = resultadoServicoCliente.Dados;
+        var enderecoSelecionado = cliente.Enderecos.FirstOrDefault(end => end.Id == EnderecoId);
 
-        if (endereco == null)
+        if (enderecoSelecionado == null)
         {
-            TempData["ProblemaCompra"] = "Selecione um endereço de entrega.";
+            ViewData["Erros"] = "Endereço não encontrado!";
             return Page();
         }
-
-        if (!FormasPagamento.Contains(FormaPagamento))
-        {
-            TempData["ProblemaCompra"] = "Selecione uma forma de pagamento.";
-            return Page();
-        }
-
-        if (produtos.Any(produto => produto.QuantidadeEstoque < 1))
-        {
-            TempData["ProblemaCompra"] = "Há produtos do carrinho sem estoque.";
-            return Page();
-        }
-
-        var compra = new Compra
-        {
-            ClienteId = Cliente.Id,
-            RealizadaEm = DateTime.Now
-        };
         
-        contextoDados.Compras.Add(compra);
-        await contextoDados.SaveChangesAsync();
+        var pedidoDeCompra = PedidoDeCompra.CriarPedidoDeCompraPeloCliente(cliente, enderecoSelecionado);
 
-        foreach (var produto in produtos)
+        pedidoDeCompra.FormaPagamento = FormaPagamento;
+        
+        var realizacaoCompra = await _servicoCompra.RealizarCompra(pedidoDeCompra);
+        
+        if (!realizacaoCompra.Ok)
         {
-            var produtoCompra = new ProdutoCompra
-            {
-                CompraId = compra.Id,
-                ProdutoId = produto.Id,
-                ValorNoMomento = produto.Valor,
-                QuantidadeCompra = 1
-            };
-            
-            await contextoDados.AddAsync(produtoCompra);
-            await contextoDados.SaveChangesAsync();
-
-            produto.QuantidadeEstoque -= 1;
+            ViewData["Erros"] = resultadoServicoCliente.PegarErrosListados();
+            return Page();
         }
-
-        var encomenda = new Encomenda
-        {
-            CompraId = compra.Id,
-            EnderecoId = endereco.Id,
-            EstadoEntrega = "Aguardando envio",
-            PrevisaoEntrega = DateTime.Now.AddDays(7)
-        };
-                
-        Console.WriteLine("fazendo encomenda");
         
-        await contextoDados.Encomendas.AddAsync(encomenda);
-        await contextoDados.SaveChangesAsync();
-        
-        compra.Encomenda = encomenda;
-
-        Cliente.Carrinho.ProdutosCarrinho.Clear();
-
-        await contextoDados.SaveChangesAsync();
-
-        return RedirectToPage("/PaginaCompraRealizada");
+        return RedirectToPage("./PaginaCompraRealizada");
     }
 
     private async Task<Cliente?> ObterCliente(ContextoDados contextoDados)

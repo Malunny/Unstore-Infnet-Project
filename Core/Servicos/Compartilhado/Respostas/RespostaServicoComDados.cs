@@ -1,4 +1,4 @@
-namespace UnstoreProjectADS.Core.Services.Compartilhado;
+namespace UnstoreProjectADS.Core.Servicos.Compartilhado.Respostas;
 
 public class RespostaServicoComDados<T> : RespostaServico
 {

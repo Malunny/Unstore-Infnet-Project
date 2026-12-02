@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using UnstoreProjectADS.Core.Entidades;
-using UnstoreProjectADS.Core.Services;
-using UnstoreProjectADS.Core.Services.Imagem;
+using UnstoreProjectADS.Core.Servicos;
 using UnstoreProjectADS.Dados;
 
 namespace UnstoreProjectADS.Pages;

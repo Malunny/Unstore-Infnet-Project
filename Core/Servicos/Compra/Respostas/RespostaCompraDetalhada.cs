@@ -1,4 +1,4 @@
-namespace UnstoreProjectADS.Core.Services.Compra.Respostas;
+namespace UnstoreProjectADS.Core.Servicos.Compra.Respostas;
 
 public class RespostaCompraDetalhada
 {
