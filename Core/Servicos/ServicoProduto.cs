@@ -32,29 +32,46 @@ public class ServicoProduto
         return possuiRegistros;
     }
     
-    public async Task<bool> SalvarProdutoComImagem(Produto produto, IFormFile arquivoImagem)
+    public async Task<bool> SalvarProdutoComImagem(Produto produto, IFormFile? arquivoImagem)
     {
-        var respostaImagem = await _servicoImagem.SalvarImagem(arquivoImagem);
-
-        if (!respostaImagem.Ok)
+        if (produto.Id < 1 && arquivoImagem is not { Length: > 0 })
             return false;
-        
-        produto.Imagem = respostaImagem.Dados!;
-        produto.ImagemId = respostaImagem.Dados!.Id;
-        
+
+        Produto produtoParaSalvar;
         if (produto.Id < 1)
         {
-            _contexto.Produtos.Add(produto);
-        
-            await _contexto.SaveChangesAsync();
-
-            return true;
+            produtoParaSalvar = produto;
         }
+        else
+        {
+            var produtoExistente = await _contexto.Produtos
+                .FirstOrDefaultAsync(item => item.Id == produto.Id);
         
-        _contexto.Attach(produto).State = EntityState.Modified;
-        
-        await _contexto.SaveChangesAsync();
+            if (produtoExistente == null)
+                return false;
 
+            produtoExistente.Nome = produto.Nome;
+            produtoExistente.Descricao = produto.Descricao;
+            produtoExistente.Valor = produto.Valor;
+            produtoExistente.QuantidadeEstoque = produto.QuantidadeEstoque;
+            produtoParaSalvar = produtoExistente;
+        }
+
+        if (arquivoImagem is { Length: > 0 })
+        {
+            var respostaImagem = await _servicoImagem.SalvarImagem(arquivoImagem);
+
+            if (!respostaImagem.Ok || respostaImagem.Dados == null)
+                return false;
+
+            produtoParaSalvar.Imagem = respostaImagem.Dados;
+            produtoParaSalvar.ImagemId = respostaImagem.Dados.Id;
+        }
+
+        if (produto.Id < 1)
+            _contexto.Produtos.Add(produtoParaSalvar);
+
+        await _contexto.SaveChangesAsync();
         return true;
     }
 

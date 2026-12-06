@@ -20,7 +20,18 @@
     </header>
     <div class="card-body">
         <form method="post" class="display-flex-columns paper-2" enctype="multipart/form-data">
-            <label for="ImagemUpload" class="form-label">Escolha uma imagem para o produto</label>
+            <input type="hidden" asp-for="ProdutoId" />
+            @if (!Model.Creating && !string.IsNullOrWhiteSpace(Model.FormularioProduto.Produto.Imagem?.Url))
+            {
+                <img class="img-thumbnail mb-2"
+                     src="@Url.Content($"~/{Model.FormularioProduto.Produto.Imagem.Url}")"
+                     alt="@Model.FormularioProduto.Produto.Nome"
+                     style="max-width: 12rem; max-height: 12rem; object-fit: contain;" />
+                <span>Deixe o campo de imagem vazio para manter a imagem atual.</span>
+            }
+            <label asp-for="FormularioProduto.Imagem" class="form-label">
+                @(Model.Creating ? "Escolha uma imagem para o produto" : "Substituir imagem (opcional)")
+            </label>
             <input type="file" asp-for="FormularioProduto.Imagem" class="form-control" accept="image/*" />
             
             <label for="Nome">Nome</label>

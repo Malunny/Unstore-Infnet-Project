@@ -14,7 +14,7 @@ public class PaginaAdministracaoProdutos : PageModel
     [BindProperty(SupportsGet = true)] public bool Creating { get; set; } = false;
 
     [BindProperty(SupportsGet = true, Name = "produtoId")] public int ProdutoId { get; set; } = 0;
-    [BindProperty] public SalvarProduto FormularioProduto { get; set; }
+    [BindProperty] public SalvarProduto FormularioProduto { get; set; } = new();
     public async Task OnGetAsync([FromServices] ServicoProduto servicoProduto)
     {
         if (ProdutoId == 0) 
@@ -40,11 +40,15 @@ public class PaginaAdministracaoProdutos : PageModel
     {
         if (FormularioProduto.Produto.Id == 0)
             FormularioProduto.Produto.Id = ProdutoId;
+
+        Creating = FormularioProduto.Produto.Id == 0;
         
         var produtoFoiSalvo = await servicoProduto.SalvarProdutoComImagem(FormularioProduto.Produto, FormularioProduto.Imagem);
 
         if (!produtoFoiSalvo)
-            TempData["ProdutoNaoSalvo"] = "O produto não conseguiu ser salvo.";
+            TempData["ProdutoNaoSalvo"] = Creating
+                ? "Selecione uma imagem para cadastrar o produto."
+                : "O produto não conseguiu ser salvo.";
         
         if (produtoFoiSalvo)
             TempData["ProdutoSalvo"] = "O produto foi salvo com sucesso.";

@@ -6,5 +6,5 @@ namespace UnstoreProjectADS.Pages.Pedidos.Salvar;
 public class SalvarProduto
 {
     [Required] public Produto Produto { get; set; }
-    [Required] public IFormFile Imagem { get; set; }
+    public IFormFile? Imagem { get; set; }
 }
