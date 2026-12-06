@@ -92,6 +92,8 @@ public class ServicoCompra(ContextoDados contexto)
                 QuantidadeCompra = produtoCarrinho.Quantidade
             };
             
+            compra.ProdutosCompra.Add(produtoCompra);
+            
             produtoCarrinho.Produto.QuantidadeEstoque -= produtoCarrinho.Quantidade;
         }
 
