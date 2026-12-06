@@ -66,7 +66,7 @@ public class PaginaClienteComprar : PageModel
         
         if (!realizacaoCompra.Ok)
         {
-            ViewData["Erros"] = resultadoServicoCliente.PegarErrosListados();
+            ViewData["Erros"] = realizacaoCompra.PegarErrosListados();
             return Page();
         }
         

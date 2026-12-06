@@ -13,9 +13,9 @@
             <h3>Finalizar Compra</h3>
         </header>
         <div class="card-body">
-            @if (TempData["ProblemaCompra"] != null)
+            @if (TempData["Erros"] != null)
             {
-                <div class="alert alert-danger">@TempData["ProblemaCompra"]</div>
+                <div class="alert alert-danger">@TempData["Erros"]</div>
             }
 
             @if (Model.Cliente.Carrinho.PegarProdutos().Any())
