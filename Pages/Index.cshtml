@@ -1,7 +1,12 @@
 ﻿@page
+@using UnstoreProjectADS.Views.ViewComponents
 @model IndexModel
 @{
     ViewData["Title"] = "Unstore";
+    const int produtosVisiveis = 5;
+    var quantidadeEtapas = Model.ProdutosRecentes.Count > produtosVisiveis
+        ? Model.ProdutosRecentes.Count
+        : 1;
 }
 
 <div class="container-fluid">
@@ -65,6 +70,75 @@
                     </li>
                 </ul>
             </nav>
+
         </div>
-    </div>   
+    </div>
+
+    <section class="card mt-4" aria-labelledby="produtos-recentes-titulo">
+        <div class="card-header">
+            <h4 id="produtos-recentes-titulo" class="mb-0">Produtos recentes</h4>
+        </div>
+        @if (Model.ProdutosRecentes.Count > 0)
+        {
+            <div id="carrossel-produtos"
+                 class="carousel slide"
+                 data-bs-ride="carousel"
+                 data-bs-interval="4000"
+                 data-bs-pause="false"
+                 aria-label="Amostra dos produtos mais recentes">
+                @if (quantidadeEtapas > 1)
+                {
+                    <div class="carousel-indicators">
+                        @for (var indice = 0; indice < quantidadeEtapas; indice++)
+                        {
+                            <button type="button"
+                                    data-bs-target="#carrossel-produtos"
+                                    data-bs-slide-to="@indice"
+                                    class="@(indice == 0 ? "active" : "")"
+                                    aria-current="@(indice == 0 ? "true" : null)"
+                                    aria-label="Grupo de produtos @(indice + 1)">
+                            </button>
+                        }
+                    </div>
+                }
+                <div class="carousel-inner">
+                    @for (var indiceEtapa = 0; indiceEtapa < quantidadeEtapas; indiceEtapa++)
+                    {
+                        <div class="carousel-item @(indiceEtapa == 0 ? "active" : "")">
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3 py-4">
+                                @for (var posicao = 0;
+                                      posicao < Math.Min(produtosVisiveis, Model.ProdutosRecentes.Count);
+                                      posicao++)
+                                {
+                                    var indiceProduto = (indiceEtapa + posicao) % Model.ProdutosRecentes.Count;
+                                    <div class="col d-flex justify-content-center">
+                                        @await Component.InvokeAsync(typeof(CardProdutoViewComponent), Model.ProdutosRecentes.ElementAt(indiceProduto))
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (quantidadeEtapas > 1)
+                {
+                    <button class="carousel-control-prev" type="button"
+                            data-bs-target="#carrossel-produtos" data-bs-slide="prev"
+                            aria-label="Produto anterior">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button"
+                            data-bs-target="#carrossel-produtos" data-bs-slide="next"
+                            aria-label="Próximo produto">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="card-body">
+                <p class="mb-0">Ainda não há produtos cadastrados.</p>
+            </div>
+        }
+    </section>
 </div>

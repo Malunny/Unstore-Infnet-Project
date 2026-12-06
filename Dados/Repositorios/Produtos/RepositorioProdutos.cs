@@ -18,6 +18,15 @@ public class RepositorioProdutos : IRepositorio<Produto>
         return await _contextoBancoDados.Produtos.ToListAsync();
     }
 
+    public async Task<ICollection<Produto>> ObterUltimosAsync(int quantidade = 10)
+    {
+        return await _contextoBancoDados.Produtos
+            .OrderByDescending(produto => produto.Id)
+            .Take(Math.Clamp(quantidade, 0, 10))
+            .Include(produto => produto.Imagem)
+            .ToListAsync();
+    }
+
     public async Task<Produto?> ObterPorIdAsync(int id)
     {
         var produto = await _contextoBancoDados.Produtos.FirstOrDefaultAsync(p => p.Id == id);
