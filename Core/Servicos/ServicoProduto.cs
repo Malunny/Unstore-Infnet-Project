@@ -37,6 +37,12 @@ public class ServicoProduto
         if (produto.Id < 1 && arquivoImagem is not { Length: > 0 })
             return false;
 
+        if (produto.QuantidadeEstoque < 0) 
+            return false;
+
+        if (produto.Valor < 1)
+            return false;
+        
         Produto produtoParaSalvar;
         if (produto.Id < 1)
         {
