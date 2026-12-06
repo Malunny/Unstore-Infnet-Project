@@ -48,9 +48,17 @@ public class ServicoCompra(ContextoDados contexto)
     public async Task<RespostaServico> RealizarCompra(PedidoDeCompra pedidoDeCompra)
     {
         var resposta = new RespostaServico();
+
+        var produtosPodemSerComprados = VerificarProdutosPodemSerComprados(pedidoDeCompra);
+
+        if (!produtosPodemSerComprados)
+        {
+            resposta.AdicionarErro("Um produto foi adicionado com mais quantidade do que o estoque possui.");
+            return resposta;
+        }
         
         var produtos = pedidoDeCompra.Cliente.Carrinho.PegarProdutos();
-
+        
         if (!produtos.Any())
         {
             resposta.AdicionarErro("Carrinho do usuário está vazio");
@@ -113,5 +121,20 @@ public class ServicoCompra(ContextoDados contexto)
         await contexto.SaveChangesAsync();
 
         return resposta;
+    }
+
+    private bool VerificarProdutosPodemSerComprados(PedidoDeCompra pedidoDeCompra)
+    {
+        var carrinho = pedidoDeCompra.Cliente.Carrinho;
+
+        foreach (var produtoCarrinho in carrinho.ProdutosCarrinho)
+        {
+            if (produtoCarrinho.Quantidade > produtoCarrinho.Produto.QuantidadeEstoque)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
