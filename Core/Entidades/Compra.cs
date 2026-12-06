@@ -20,7 +20,7 @@ public class Compra
         decimal valorTotal = 0;
         foreach (var produtoCompra in ProdutosCompra)
         {
-            valorTotal += produtoCompra.ValorNoMomento;
+            valorTotal += produtoCompra.ValorNoMomento * produtoCompra.QuantidadeCompra;
         }
 
         return valorTotal;
