@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using UnstoreProjectADS.Core.Entidades;
 using UnstoreProjectADS.Core.Servicos;
 using UnstoreProjectADS.Dados;
+using UnstoreProjectADS.Pages.Pedidos.Salvar;
 
 namespace UnstoreProjectADS.Pages;
 

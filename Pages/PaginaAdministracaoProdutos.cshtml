@@ -21,28 +21,28 @@
     <div class="card-body">
         <form method="post" class="display-flex-columns paper-2" enctype="multipart/form-data">
             <label for="ImagemUpload" class="form-label">Escolha uma imagem para o produto</label>
-            <input type="file" asp-for="ArquivoImagem" class="form-control" accept="image/*" />
+            <input type="file" asp-for="FormularioProduto.Imagem" class="form-control" accept="image/*" />
             
             <label for="Nome">Nome</label>
             <input class="form-control" type="text" id="Nome"
                    readonly="@(!Model.User.VerificarCargoVendas() && !Model.User.VerificarCargoAdministradorSistema())"
-                   asp-for="Produto.Nome"/>
+                   asp-for="FormularioProduto.Produto.Nome"/>
             <label for="Descricao">Descrição</label>
             <textarea class="form-control"
                    type="text" id="Descricao" readonly="@(!Model.User.VerificarCargoVendas() && !Model.User.VerificarCargoAdministradorSistema())"
-                   asp-for="Produto.Descricao">
+                   asp-for="FormularioProduto.Produto.Descricao">
             </textarea>
 
             <label for="Valor">Valor</label>
             <input class="form-control"
                    inputmode="numeric"
                    type="text" readonly="@(!Model.User.VerificarCargoVendas() && !Model.User.VerificarCargoFuncionario() && !Model.User.VerificarCargoAdministradorSistema())"
-                   id="Valor" asp-for="Produto.Valor"/>
+                   id="Valor" asp-for="FormularioProduto.Produto.Valor"/>
 
             <label for="QuantidadeEstoque">QuantidadeEstoque</label>
             <input class="form-control"
                    type="number" readonly="@(!Model.User.VerificarCargoVendas() && !Model.User.VerificarCargoAdministradorSistema())"
-                   id="QuantidadeEstoque" asp-for="Produto.QuantidadeEstoque"/>
+                   id="QuantidadeEstoque" asp-for="FormularioProduto.Produto.QuantidadeEstoque"/>
 
             <button type="submit">Salvar</button>
         </form>

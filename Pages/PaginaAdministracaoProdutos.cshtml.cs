@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using UnstoreProjectADS.Core.Entidades;
 using UnstoreProjectADS.Core.Servicos;
+using UnstoreProjectADS.Pages.Pedidos.Salvar;
 
 namespace UnstoreProjectADS.Pages;
 
@@ -13,14 +14,13 @@ public class PaginaAdministracaoProdutos : PageModel
     [BindProperty(SupportsGet = true)] public bool Creating { get; set; } = false;
 
     [BindProperty(SupportsGet = true, Name = "produtoId")] public int ProdutoId { get; set; } = 0;
-    [BindProperty] public Produto Produto { get; set; }
-    [BindProperty] public IFormFile ArquivoImagem { get; set; }
+    [BindProperty] public SalvarProduto FormularioProduto { get; set; }
     public async Task OnGetAsync([FromServices] ServicoProduto servicoProduto)
     {
         if (ProdutoId == 0) 
         {
             Creating = true;
-            Produto = new Produto();
+            FormularioProduto.Produto = new Produto();
             return;
         }
 
@@ -29,19 +29,19 @@ public class PaginaAdministracaoProdutos : PageModel
         if (produto == null)
         {
             Creating = true;
-            Produto = new Produto();
+            FormularioProduto.Produto = new Produto();
             return;
         }
         
-        Produto = produto;
+        FormularioProduto.Produto = produto;
     }
 
     public async Task<IActionResult> OnPostAsync([FromServices] ServicoProduto servicoProduto)
     {
-        if (Produto.Id == 0)
-            Produto.Id = ProdutoId;
+        if (FormularioProduto.Produto.Id == 0)
+            FormularioProduto.Produto.Id = ProdutoId;
         
-        var produtoFoiSalvo = await servicoProduto.SalvarProdutoComImagem(Produto, ArquivoImagem);
+        var produtoFoiSalvo = await servicoProduto.SalvarProdutoComImagem(FormularioProduto.Produto, FormularioProduto.Imagem);
 
         if (!produtoFoiSalvo)
             TempData["ProdutoNaoSalvo"] = "O produto não conseguiu ser salvo.";
